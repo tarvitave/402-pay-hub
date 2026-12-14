@@ -66,6 +66,7 @@ const Footer = () => {
       { label: "Blog", href: "/blog" },
       { label: "Tutorials", href: "/blog" },
       { label: "FAQ", href: "/about" },
+      { label: "AI connector (MCP)", href: "/connect" },
       { label: "Community", href: "/resources" },
     ],
     Connect: [

@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
       
       <main className="container mx-auto px-4 py-24 max-w-4xl">
         <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-        <p className="text-muted-foreground mb-8">Last updated: January 6, 2026</p>
+        <p className="text-muted-foreground mb-8">Last updated: December 14, 2026</p>
 
         <div className="prose prose-invert max-w-none space-y-8">
           <section>
@@ -86,7 +86,21 @@ const PrivacyPolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">8. Changes to This Policy</h2>
+            <h2 className="text-2xl font-semibold mb-4">8. AI Connector (MCP Server)</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Our MCP server at mcp.x402info.com lets AI assistants such as Claude validate x402 endpoints and
+              search the x402 ecosystem. It needs no account and never makes payments. When you use it:
+            </p>
+            <ul className="list-disc list-inside text-muted-foreground space-y-2">
+              <li><strong>What we receive:</strong> the tool requests your assistant sends, such as a URL to validate or search words, and your IP address (used only for rate limiting, held in memory and not stored)</li>
+              <li><strong>What we store:</strong> daily counts of how often each tool is called. We do not store the URLs, searches or results</li>
+              <li><strong>Who else is contacted:</strong> the URL you ask us to validate receives one unpaid request from our server, identified as the x402info validator</li>
+              <li><strong>Data sources:</strong> endpoint listings come from the public Coinbase x402 Bazaar and the x402info registry; submitters' email addresses are never returned</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold mb-4">9. Changes to This Policy</h2>
             <p className="text-muted-foreground leading-relaxed">
               We may update this Privacy Policy from time to time. We will notify you of any changes 
               by posting the new Privacy Policy on this page and updating the "Last updated" date.
@@ -94,7 +108,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold mb-4">9. Contact Us</h2>
+            <h2 className="text-2xl font-semibold mb-4">10. Contact Us</h2>
             <p className="text-muted-foreground leading-relaxed">
               If you have any questions about this Privacy Policy, please contact us at privacy@x402info.com.
             </p>

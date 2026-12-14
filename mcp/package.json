@@ -1,0 +1,23 @@
+{
+  "name": "x402info-mcp",
+  "version": "1.0.0",
+  "description": "Public read-only MCP server for x402info.com: validate x402 endpoints and search the x402 ecosystem",
+  "main": "dist/server.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "npm run build && DATA_DIR=./.data node dist/server.js",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^5.9.3"
+  }
+}
