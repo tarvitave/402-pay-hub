@@ -3,7 +3,6 @@ const REPO = "x402-foundation/x402";
 const NPM_PACKAGE = "@x402/core";
 // The TypeScript SDK was published as plain "x402" before v2 (December 2025).
 const NPM_PACKAGE_V1 = "x402";
-const DAY = 86_400_000;
 
 export interface Source { url: string; title: string; detail: string }
 
@@ -18,10 +17,8 @@ const getJson = async (url: string) => {
 
 const isRoutine = (title: string) => /^(chore|ci|test|build|style)\b|^bump |changeset|version packages/i.test(title);
 
-/** Everything merged or released in the seven full days (UTC) before the issue date. */
-export async function gatherSources(issueDate: Date): Promise<Source[]> {
-  const to = new Date(issueDate.getTime() - DAY).toISOString().slice(0, 10);
-  const from = new Date(issueDate.getTime() - 7 * DAY).toISOString().slice(0, 10);
+/** Everything merged or released from one YYYY-MM-DD day to another, both included (UTC). */
+export async function gatherSources(from: string, to: string): Promise<Source[]> {
   const inWeek = (iso: string) => iso.slice(0, 10) >= from && iso.slice(0, 10) <= to;
 
   const query = encodeURIComponent(`repo:${REPO} is:pr is:merged merged:${from}..${to}`);
@@ -63,9 +60,10 @@ export async function gatherSources(issueDate: Date): Promise<Source[]> {
   return [...releases, ...merged];
 }
 
-/** Links in the text that are not in the source list. An issue with any of these is not saved. */
+/** Links in the text that are not in the source list. An issue with any of these is not saved. Code isn't linked, so it may name any address. */
 export function unknownLinks(markdown: string, sources: Source[]): string[] {
   const known = new Set(sources.map((s) => s.url.replace(/\/$/, "")));
-  const links = markdown.match(/https?:\/\/[^\s)\]>"'`]+/g) ?? [];
+  const text = markdown.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+  const links = text.match(/https?:\/\/[^\s)\]>"'`]+/g) ?? [];
   return links.map((l) => l.replace(/[.,;:]+$/, "").replace(/\/$/, "")).filter((l) => !known.has(l));
 }

@@ -13,6 +13,8 @@ const json = (body: unknown, status = 200) =>
 
 const SITE = "https://x402info.com";
 const HOUR = 3_600_000;
+// US law (CAN-SPAM) requires a postal address in commercial email.
+const ADDRESS = "67 Walnut Ave, Suite 405, Clark, NJ 07066";
 
 // Issues hold markdown only, so raw HTML and images are dropped.
 const marked = new Marked({ renderer: { html: () => "", image: () => "" } });
@@ -32,9 +34,9 @@ function buildEmail(issue: Issue) {
 <p style="margin:0 0 20px;color:#667">${esc(issue.date)} · <a href="${url}" style="color:#0891b2">Read on the web</a></p>
 ${marked.parse(issue.content) as string}
 <hr style="border:none;border-top:1px solid #e6eaee;margin:28px 0 16px">
-<p style="font-size:12px;color:#778">You get this because you subscribed at x402info.com. <a href="{{{ pm:unsubscribe }}}" style="color:#778">Unsubscribe</a></p>
+<p style="font-size:12px;color:#778">You get this because you subscribed at x402info.com. <a href="{{{ pm:unsubscribe }}}" style="color:#778">Unsubscribe</a><br>x402info.com, ${ADDRESS}</p>
 </div></body></html>`,
-    TextBody: `${issue.title}\n${issue.date}\n\n${issue.content}\n\nRead on the web: ${url}\n\nYou get this because you subscribed at x402info.com.\nUnsubscribe: {{{ pm:unsubscribe }}}`,
+    TextBody: `${issue.title}\n${issue.date}\n\n${issue.content}\n\nRead on the web: ${url}\n\nYou get this because you subscribed at x402info.com.\nUnsubscribe: {{{ pm:unsubscribe }}}\n\nx402info.com, ${ADDRESS}`,
   };
 }
 
