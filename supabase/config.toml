@@ -41,3 +41,6 @@ verify_jwt = false
 
 [functions.social-queue]
 verify_jwt = false
+
+[functions.email-newsletter]
+verify_jwt = false
