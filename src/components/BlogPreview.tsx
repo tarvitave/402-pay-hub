@@ -1,33 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const blogPosts = [
-  {
-    id: 7,
-    title: "x402 Version 2: What's New in the Updated Specification",
-    excerpt: "The x402 protocol has evolved. Discover the major improvements in version 2, including enhanced payment schemes and multi-currency support.",
-    date: "2025-01-07",
-    readTime: "7 min read",
-    category: "Protocol",
-  },
-  {
-    id: 1,
-    title: "Understanding HTTP 402: The Original Vision",
-    excerpt: "Dive into the history of the 402 status code and why it was reserved for future use in the original HTTP specification.",
-    date: "2025-01-03",
-    readTime: "5 min read",
-    category: "Protocol",
-  },
-  {
-    id: 2,
-    title: "Micropayments: Solving the Internet's Original Sin",
-    excerpt: "How native web payments could have prevented the ad-driven internet and what x402 means for the future of content monetization.",
-    date: "2024-12-28",
-    readTime: "8 min read",
-    category: "Opinion",
-  },
-];
+import { blogPosts, formatPostDate } from "@/data/blogPosts";
 
 const BlogPreview = () => {
   return (
@@ -49,9 +23,10 @@ const BlogPreview = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blogPosts.map((post) => (
-            <article
-              key={post.id}
+          {blogPosts.slice(0, 3).map((post) => (
+            <Link
+              key={post.slug}
+              to={`/blog/${post.slug}`}
               className="group border-gradient rounded-xl overflow-hidden hover:shadow-elevated transition-all duration-300"
             >
               <div className="p-6">
@@ -69,11 +44,7 @@ const BlogPreview = () => {
                 <div className="flex items-center gap-4 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {new Date(post.date).toLocaleDateString('en-US', { 
-                      month: 'short', 
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
+                    {formatPostDate(post.date)}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -81,7 +52,7 @@ const BlogPreview = () => {
                   </span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
