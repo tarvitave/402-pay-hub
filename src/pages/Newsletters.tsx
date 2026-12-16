@@ -9,6 +9,7 @@ import InlineSubscribeCTA from "@/components/InlineSubscribeCTA";
 import SocialShareButtons from "@/components/SocialShareButtons";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { newestFirst, parseNewsletterDate } from "@/lib/newsletter-date";
 
 // Import newsletter images
 import week01 from "@/assets/newsletter-week-01.jpg";
@@ -43,11 +44,10 @@ const Newsletters = () => {
       const { data, error } = await supabase
         .from("newsletters")
         .select("*")
-        .eq("category", "Weekly Digest")
-        .order("date", { ascending: false });
+        .eq("category", "Weekly Digest");
       
       if (error) throw error;
-      return data;
+      return data.sort(newestFirst);
     },
   });
 
@@ -149,7 +149,7 @@ const Newsletters = () => {
                         <div className="flex items-center gap-4 text-xs text-muted-foreground">
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
-                            {new Date(newsletter.date).toLocaleDateString('en-US', { 
+                            {parseNewsletterDate(newsletter.date).toLocaleDateString('en-US', { 
                               month: 'short', 
                               day: 'numeric',
                               year: 'numeric'

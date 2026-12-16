@@ -7,6 +7,7 @@ import Newsletter from "@/components/Newsletter";
 import SocialShareButtons from "@/components/SocialShareButtons";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { parseNewsletterDate } from "@/lib/newsletter-date";
 import { Button } from "@/components/ui/button";
 import ReactMarkdown from "react-markdown";
 
@@ -130,7 +131,7 @@ const NewsletterDetail = () => {
               <div className="flex items-center gap-6 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  {new Date(newsletter.date).toLocaleDateString('en-US', { 
+                  {parseNewsletterDate(newsletter.date).toLocaleDateString('en-US', { 
                     month: 'long', 
                     day: 'numeric',
                     year: 'numeric'
