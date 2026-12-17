@@ -7,6 +7,7 @@ import { PageTracker } from "@/components/PageTracker";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Resources from "./pages/Resources";
 import Marketplace from "./pages/Marketplace";
 import Newsletters from "./pages/Newsletters";
@@ -43,6 +44,7 @@ const App = () => (
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/about" element={<About />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
